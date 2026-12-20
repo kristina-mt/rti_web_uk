@@ -935,7 +935,11 @@ function generate(args) {
     for (const service of services) add(serviceCityFilename(service.slug, city), localPage(city, service), city, service);
   }
   const sitemap = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  check(sitemap.length === pages.size + 1 && sitemap.includes(siteUrl + "/") &&
+  const specialists = ["truck-hgv-locksmith", "motorcycle-scooter-locksmith",
+    "ecu-automotive-electronics", "commercial-fleet-locksmith"];
+  check(sitemap.length === pages.size + 1 + specialists.length &&
+    specialists.every(slug => sitemap.includes("https://rtiautolocksmith.co.uk/" + slug)) &&
+    sitemap.includes(siteUrl + "/") &&
     [...pages.keys()].every(file => sitemap.includes(siteUrl + "/" + file)), "Sitemap mismatch");
   check(pages.size === Object.keys(inventory).length && Object.keys(inventory).every(f => pages.has(f)), "Inventory changed");
   check(Object.keys(overrides).every(f => pages.has(f)), "Unknown override");

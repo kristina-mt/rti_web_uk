@@ -45,7 +45,12 @@ with zipfile.ZipFile(BytesIO(archive)) as baseline:
                         r'<script type="application/ld\+json">.*?</script>'):
             assert re.findall(pattern, prior, re.S) == re.findall(pattern, current, re.S), (name, pattern)
         assert set(re.findall(r'\bid="([^"]+)"', prior)) <= set(re.findall(r'\bid="([^"]+)"', current)), name
-    for name in ("sitemap.xml", "robots.txt", "docs/mail-in-form.pdf", "google853c2126cffc740c.html"):
+    additions = "".join(
+        f"  <url>\n    <loc>https://rtiautolocksmith.co.uk/{name}</loc>\n    <lastmod>2026-12-20</lastmod>\n  </url>\n"
+        for name in ("truck-hgv-locksmith", "motorcycle-scooter-locksmith",
+                     "ecu-automotive-electronics", "commercial-fleet-locksmith"))
+    assert Path("sitemap.xml").read_bytes() == sitemap.replace("</urlset>", additions + "</urlset>").encode()
+    for name in ("robots.txt", "docs/mail-in-form.pdf", "google853c2126cffc740c.html"):
         assert baseline.read(name) == Path(name).read_bytes(), name
     assert all(Path(name).exists() for name in baseline.namelist())
 print("502 metadata and schema sets match the approved baseline and exact corrections. Anchors and files preserved.")

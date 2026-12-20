@@ -28,15 +28,18 @@ for (const topic of ["ecu diagnostics","ecu repair","ecu cloning","ecu programmi
   "car ecu services","van ecu services","truck &amp; hgv ecu services","motorcycle ecu services",
   "commercial vehicle electronics","customer enquiries and quotations","frequently asked questions"])
   assert(ecu.includes(topic),topic);
+const specialistURL = f => "https://rtiautolocksmith.co.uk/" + f.slice(0,-5);
 const sitemap = read("sitemap.xml");
 assert.equal(files.length,502);
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),
-  files.map(f => origin + "/" + (f === "index.html" ? "" : f)).sort());
+  files.map(f => origin + "/" + (f === "index.html" ? "" : f)).concat(additions.map(specialistURL)).sort());
 for (const f of ["sitemap.xml","robots.txt","index.html"]) {
   const prior = execFileSync("git",["show","bac7441:"+f],{encoding:"utf8"}).replace(/\r\n/g,"\n");
   if (f === "index.html") {
     assert(prior.includes("phone_conversion_number") && !home.includes("phone_conversion_number"));
     assert(!home.includes("GeoCoordinates") && !home.includes('"openingHours"'));
+  } else if (f === "sitemap.xml") {
+    assert(sitemap.startsWith(prior.split("</urlset>")[0]));
   } else assert.equal(read(f),prior);
 }
 
@@ -99,7 +102,7 @@ for (const file of [...files,...additions,"privacy.html","terms.html","en/thanks
   if (file==="en/thanks.html") {assert(text.includes('content="noindex, nofollow"')); continue;}
   assert.equal(select("title").length,1);
   assert(select("meta").some(e=>e.a.name==="robots" && e.a.content==="index, follow"));
-  assert.equal(select("link").find(e=>e.a.rel==="canonical").a.href,origin+"/"+(file==="index.html"?"":file));
+  assert.equal(select("link").find(e=>e.a.rel==="canonical").a.href,additions.includes(file) ? specialistURL(file) : origin+"/"+(file==="index.html"?"":file));
   for (const {a} of select("img")) assert(+a.width && +a.height && "alt" in a,file);
   const schemas = select("script").filter(e=>e.a.type==="application/ld+json").map(e=>JSON.parse(e.node.childNodes[0].value));
   for (const schema of schemas.filter(s=>s["@type"]==="FAQPage")){
@@ -111,7 +114,7 @@ for (const file of [...files,...additions,"privacy.html","terms.html","en/thanks
   }
   if (additions.includes(file)) {
     assert.equal(schemas[0]["@type"],"Service");
-    assert.equal(schemas[0].url,origin+"/"+file);
+    assert.equal(schemas[0].url,specialistURL(file));
     assert.equal(schemas[0].provider.telephone,"+447850671304");
     assert.equal(schemas[0].provider["@type"],"Locksmith");
     assert(schemas[0].serviceType && schemas[0].areaServed);
