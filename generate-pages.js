@@ -2,11 +2,8 @@ const fs = require("fs");
 const path = require("path");
 
 const siteUrl = "https://www.rtiautolocksmith.co.uk";
-const phone = "+44 7850 671304";
-const phoneHref = "+447850671304";
-const whatsappUrl = "https://wa.me/447850671304";
-const email = "rtiautolocksmith@gmail.com";
-
+const ui = require("./layout.cjs");
+const {phoneHref, whatsappUrl, email} = ui;
 const cities = [
   "Liverpool",
   "Manchester",
@@ -73,7 +70,7 @@ const services = [
     introTemplate: (city) =>
       `RTi Auto Locksmith provides professional car key replacement in ${city} for drivers who have lost their keys, damaged a key, need a spare key or require replacement remote key support.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Lost Car Key Replacement in ${city}</h2>
   <p>
     If you have lost your only car key in ${city}, RTi Auto Locksmith may be able to assist with
@@ -87,7 +84,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Spare Car Keys in ${city}</h2>
   <p>
     If you still have one working key, we can also help with spare car key solutions in ${city}.
@@ -96,7 +93,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Replacement Remote Keys in ${city}</h2>
   <p>
     Many vehicles use remote keys that combine blade cutting, immobiliser programming and remote
@@ -105,7 +102,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>What to Prepare Before You Call</h2>
   <p>
     To help us confirm availability for car key replacement in ${city}, it is useful to provide
@@ -119,7 +116,7 @@ const services = [
         a: `Yes, RTi Auto Locksmith may assist with lost car key replacement in ${city}, depending on the vehicle make, model, year and key system.`
       },
       {
-        q: `Can you make a spare car key in ${city}?`,
+        q: `Can you cut and programme a spare car key in ${city}?`,
         a: `Yes, if you still have one working key, we may be able to provide a spare car key solution in ${city} for many vehicles.`
       },
       {
@@ -140,12 +137,12 @@ const services = [
     titleTemplate: (city) =>
       `Car Key Programming ${city} | Key Coding ${city} | RTi Auto Locksmith`,
     descriptionTemplate: (city) =>
-      `Need car key programming in ${city}? RTi Auto Locksmith provides transponder key programming, remote key coding, spare key setup and selected smart key support across ${city} and nearby areas.`,
+      `Need car key programming in ${city}? RTi Auto Locksmith provides transponder key programming, remote key coding, spare key setup and programming for compatible smart keys across ${city} and nearby areas.`,
     h1Template: (city) => `Car Key Programming ${city}`,
     introTemplate: (city) =>
-      `RTi Auto Locksmith provides car key programming in ${city} for replacement keys, spare keys, remote keys and selected smart key systems.`,
+      `RTi Auto Locksmith provides car key programming in ${city} for replacement keys, spare keys, remote keys and compatible smart key systems.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Transponder Key Programming in ${city}</h2>
   <p>
     Many modern vehicles require specialist key coding before a replacement key will start the vehicle.
@@ -157,7 +154,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Remote Key Coding in ${city}</h2>
   <p>
     If you have a new remote key, spare key or replacement fob that needs pairing, we may be able
@@ -165,7 +162,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Spare Key Setup in ${city}</h2>
   <p>
     Programming a spare key before you lose your only working key is often the most convenient
@@ -174,7 +171,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Why Key Coding Matters</h2>
   <p>
     A key that is cut correctly but not programmed properly may open the vehicle but fail to start it.
@@ -215,7 +212,7 @@ const services = [
     introTemplate: (city) =>
       `RTi Auto Locksmith provides ignition repair support in ${city} for stuck keys, worn ignition barrels and common ignition lock problems.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Ignition Locksmith Support in ${city}</h2>
   <p>
     If your key is hard to turn, stuck in the ignition or the ignition barrel feels worn,
@@ -224,7 +221,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Stuck Car Key in Ignition in ${city}</h2>
   <p>
     Ignition problems often begin with small warning signs such as stiffness, intermittent turning,
@@ -236,7 +233,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Worn Ignition Barrels and Key Wear</h2>
   <p>
     Worn keys and worn ignition components often affect each other. A damaged key blade can place
@@ -245,7 +242,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Mobile Help for Ignition Problems</h2>
   <p>
     We provide mobile support in ${city} and nearby areas where possible. Contact us with the
@@ -286,7 +283,7 @@ const services = [
     introTemplate: (city) =>
       `RTi Auto Locksmith provides emergency vehicle unlocking in ${city} for drivers who have locked keys inside the car or lost access to their vehicle.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Locked Keys in Car in ${city}</h2>
   <p>
     If your keys are locked inside the vehicle in ${city}, RTi Auto Locksmith may be able to help
@@ -295,7 +292,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Mobile Lockout Help in ${city}</h2>
   <p>
     We provide mobile support for vehicle lockouts across ${city} and nearby areas, depending on
@@ -303,7 +300,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>When to Call for Emergency Vehicle Access</h2>
   <p>
     You may need emergency unlocking if the keys are inside the car, the remote has stopped responding,
@@ -311,7 +308,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>What to Tell Us</h2>
   <p>
     Please provide your location, vehicle make, model and a short description of the situation
@@ -349,9 +346,9 @@ const services = [
       `Need van key replacement in ${city}? RTi Auto Locksmith provides replacement van keys, spare van keys and van key programming support across ${city} and nearby areas.`,
     h1Template: (city) => `Van Key Replacement ${city}`,
     introTemplate: (city) =>
-      `RTi Auto Locksmith provides van key replacement in ${city} for lost keys, damaged keys, spare keys and selected van key programming support.`,
+      `RTi Auto Locksmith provides van key replacement in ${city} for lost keys, damaged keys, spare keys and van key programming.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Replacement Van Keys in ${city}</h2>
   <p>
     If you have lost your van key, damaged the only working key or need a backup key for business use,
@@ -359,15 +356,15 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Spare Van Keys in ${city}</h2>
   <p>
     Spare van keys can be especially useful for business owners, delivery drivers and anyone who relies
-    on a vehicle for daily work. We may be able to provide spare key support in ${city} for selected vans.
+    on a vehicle for daily work. We cut and programme spare van keys in ${city}, subject to a vehicle check.
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Van Key Programming Support</h2>
   <p>
     Many vans use transponder or remote key systems that need correct programming before the vehicle
@@ -375,7 +372,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>What Details to Send</h2>
   <p>
     Please provide your van make, model, year, registration and whether the key is lost,
@@ -389,7 +386,7 @@ const services = [
         a: `Yes, RTi Auto Locksmith may assist with van key replacement in ${city}, depending on the van make, model and key system.`
       },
       {
-        q: `Can you make spare van keys in ${city}?`,
+        q: `Can you cut and programme spare van keys in ${city}?`,
         a: `Yes, if your system is supported, we may be able to provide spare van key solutions in ${city}.`
       },
       {
@@ -410,12 +407,12 @@ const services = [
     titleTemplate: (city) =>
       `Motorcycle Key Assistance ${city} | Bike Key Help ${city} | RTi Auto Locksmith`,
     descriptionTemplate: (city) =>
-      `Need motorcycle key assistance in ${city}? RTi Auto Locksmith provides selected support for lost motorcycle keys, spare bike keys and key-related issues across ${city} and nearby areas.`,
+      `Need motorcycle key assistance in ${city}? RTi Auto Locksmith provides motorcycle and scooter key replacement, programming and spares in ${city} and nearby areas, subject to compatibility.`,
     h1Template: (city) => `Motorcycle Key Assistance ${city}`,
     introTemplate: (city) =>
-      `RTi Auto Locksmith provides selected motorcycle key assistance in ${city} for lost bike keys, damaged keys and spare key support where available.`,
+      `Lost or damaged your bike key in ${city}? We cut, replace and programme motorcycle and scooter keys, including spares.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Lost Motorcycle Keys in ${city}</h2>
   <p>
     If you have lost your motorcycle key in ${city}, contact RTi Auto Locksmith with the make,
@@ -423,7 +420,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Spare Bike Keys in ${city}</h2>
   <p>
     If you still have one working key, we may be able to assist with spare motorcycle key solutions
@@ -431,15 +428,15 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
-  <h2>Selected Motorcycle Key Support</h2>
+<section class="detail">
+  <h2>Motorcycle keys and immobilisers</h2>
   <p>
     Motorcycle key work can vary widely depending on the manufacturer, lock type and immobiliser system.
-    We provide selected support only, so please contact us with full details first.
+    We check compatibility before arranging smart key, ignition or immobiliser work.
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Check Availability Before Sending or Booking</h2>
   <p>
     Availability for motorcycle key services depends on the make, model, year and the exact issue.
@@ -450,14 +447,14 @@ const services = [
     faqItems: (city) => [
       {
         q: `Do you provide motorcycle key assistance in ${city}?`,
-        a: `RTi Auto Locksmith provides selected motorcycle key assistance in ${city}, depending on the bike make, model, year and key system.`
+        a: `RTi Auto Locksmith cuts, replaces and programmes motorcycle keys in ${city}, depending on the bike make, model, year and key system.`
       },
       {
         q: `Can you help with lost motorcycle keys?`,
-        a: `In selected cases, yes. Please contact us with your motorcycle details so we can confirm availability.`
+        a: `Yes, subject to a compatibility check. Please contact us with your motorcycle details so we can confirm availability.`
       },
       {
-        q: `Can you make spare bike keys in ${city}?`,
+        q: `Can you cut and programme spare bike keys in ${city}?`,
         a: `If the system is supported and you still have a working key, we may be able to help with a spare key solution.`
       },
       {
@@ -474,20 +471,20 @@ const services = [
     titleTemplate: (city) =>
       `ECU Services ${city} | ECU Repair Remap Cloning ${city} | RTi Auto Locksmith`,
     descriptionTemplate: (city) =>
-      `Need ECU services in ${city}? RTi Auto Locksmith provides selected ECU repair, ECU remap, ECU cloning and module-related support across ${city} and nearby areas.`,
+      `Need ECU services in ${city}? RTi Auto Locksmith provides ECU diagnostics, repair, cloning, programming and remapping in ${city} and nearby areas, with mobile or workshop service by arrangement.`,
     h1Template: (city) => `ECU Services ${city}`,
     introTemplate: (city) =>
-      `RTi Auto Locksmith provides selected ECU services in ${city}, including ECU repair, remap, cloning and module-related support depending on the vehicle system.`,
+      `ECU diagnostics, repair, cloning, programming and remapping in ${city} for cars, vans, HGVs and motorcycles. We offer mobile and workshop appointments.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>ECU Repair in ${city}</h2>
   <p>
     If your vehicle has an ECU-related fault, communication issue or module problem, RTi Auto Locksmith
-    may be able to provide selected support in ${city}, depending on the system and fault type.
+    can assess the fault in ${city} and explain whether ECU or module repair is suitable.
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>ECU Cloning in ${city}</h2>
   <p>
     In some cases, ECU cloning may be relevant where a replacement unit needs to match the original data
@@ -495,15 +492,14 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
-  <h2>ECU Remap Support</h2>
+<section class="detail">
+  <h2>ECU remapping</h2>
   <p>
-    We may also assist with selected ECU remap services depending on the vehicle and intended work.
-    Contact us first with the full vehicle details and the type of support required.
+    We assess suitability before remapping. Road vehicles must meet UK emissions, noise and safety requirements. Check with your insurer before making changes and disclose modifications as required.
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Module and Immobiliser-Related Support</h2>
   <p>
     Some key and immobiliser issues can also involve ECU or module-related faults. We may be able to
@@ -514,15 +510,15 @@ const services = [
     faqItems: (city) => [
       {
         q: `Do you provide ECU services in ${city}?`,
-        a: `Yes, RTi Auto Locksmith may assist with selected ECU services in ${city}, depending on the vehicle make, model and control unit type.`
+        a: `Yes, RTi Auto Locksmith provides ECU diagnostics, repairs and programming in ${city}, depending on the vehicle make, model and control unit type.`
       },
       {
         q: `Do you offer ECU cloning in ${city}?`,
-        a: `In selected cases, yes. ECU cloning availability depends on the vehicle system and the exact unit involved.`
+        a: `Yes, subject to a compatibility check. ECU cloning availability depends on the vehicle system and the exact unit involved.`
       },
       {
         q: `Do you provide ECU remap support?`,
-        a: `We may provide selected ECU remap support depending on the vehicle and the type of work required.`
+        a: `We offer ECU remapping depending on the vehicle and the type of work required.`
       },
       {
         q: `Can ECU faults affect key or immobiliser systems?`,
@@ -543,7 +539,7 @@ const services = [
     introTemplate: (city) =>
       `RTi Auto Locksmith provides selected mileage correction and dashboard calibration support in ${city} where appropriate and legally permitted.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Dashboard Calibration in ${city}</h2>
   <p>
     Mileage correction and dashboard calibration may be relevant after instrument cluster replacement,
@@ -551,7 +547,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Selected Mileage Correction Support</h2>
   <p>
     RTi Auto Locksmith provides selected mileage correction support where appropriate and legally permitted.
@@ -559,7 +555,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>When Calibration May Be Needed</h2>
   <p>
     Calibration may be relevant after repairs, module replacement or instrument cluster changes where
@@ -567,7 +563,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Check Vehicle Compatibility First</h2>
   <p>
     Please send your vehicle make, model, year and the reason the calibration is required.
@@ -607,7 +603,7 @@ const services = [
     introTemplate: (city) =>
       `RTi Auto Locksmith provides practical auto locksmith training and guidance for learners near ${city}, based on real industry experience.`,
     bodyTemplate: (city) => `
-<section class="section-fade-left">
+<section class="detail">
   <h2>Practical Auto Locksmith Training Near ${city}</h2>
   <p>
     We provide practical guidance and training support based on real-world industry work.
@@ -616,7 +612,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Beginner and Developing Skill Support</h2>
   <p>
     Whether you are new to the trade or looking to build on existing knowledge, contact us with
@@ -624,7 +620,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Areas That May Be Covered</h2>
   <p>
     Training support may include key-related work, programming principles, lock and ignition topics,
@@ -632,7 +628,7 @@ const services = [
   </p>
 </section>
 
-<section class="section-fade-left">
+<section class="detail">
   <h2>Send Your Enquiry</h2>
   <p>
     Please include your current experience level, what you want to learn and whether you are looking
@@ -701,7 +697,7 @@ function baseHead({ title, description, canonical }) {
   <link rel="alternate" hreflang="x-default" href="${canonical}" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="services.css" />
   <script src="script.js" defer></script>
 
   <meta property="og:title" content="${escapeHtml(title)}" />
@@ -761,7 +757,7 @@ ${JSON.stringify(
 
 function faqHtml(title, items) {
   return `
-<section class="section-fade-left faq-section">
+<section class="wrap questions">
   <h2>${title}</h2>
   <div class="faq-list">
     ${items
@@ -803,7 +799,7 @@ function cityFaqItems(city) {
     },
     {
       q: `Do you also help with van keys, motorcycle keys and ECU-related issues in ${city}?`,
-      a: `Yes, depending on the vehicle and system, RTi Auto Locksmith may also assist with selected van key services, motorcycle key support and ECU-related work in ${city}.`
+      a: `Yes, depending on the vehicle and system, RTi Auto Locksmith offers van key replacement, motorcycle and scooter key cutting, replacement and programming, and ECU services in ${city}.`
     },
     {
       q: `What details should I give when I call?`,
@@ -812,318 +808,158 @@ function cityFaqItems(city) {
   ];
 }
 
-function cityPageTemplate(city) {
-  const filename = cityPageFilename(city);
-  const canonical = `${siteUrl}/${filename}`;
-  const title = `${city} Auto Locksmith | Car Key Replacement ${city} | RTi Auto Locksmith`;
-  const description = `Professional auto locksmith in ${city}. Car key replacement, car key programming, ignition repair, emergency unlocking, van key support, selected motorcycle key help and ECU services across ${city} and surrounding areas.`;
-  const faqItems = cityFaqItems(city);
-
-  return `<!DOCTYPE html>
-<html lang="en">
-${baseHead({ title, description, canonical }).replace(
-  "</head>",
-  `
-  ${locksmithSchema({ canonical, description, city })}
-  ${faqSchemaFromItems(faqItems)}
-</head>`
-)}
-<body>
-  <main class="city-page">
-    <section class="hero city-hero">
-      <div class="hero-logo">
-        <img src="images/logo.png" alt="RTi Auto Locksmith Logo" class="logo-left" />
-      </div>
-
-      <h1>${city} Auto Locksmith</h1>
-      <h2>24/7 Mobile Car Key Replacement, Programming and Emergency Unlocking in ${city}</h2>
-
-      <p>
-        RTi Auto Locksmith provides professional mobile auto locksmith services in ${city},
-        including lost car key replacement, spare keys, programming and emergency vehicle access support.
-      </p>
-
-      <p>
-        We also assist with ignition issues, selected van keys, selected motorcycle key help,
-        ECU support and dashboard-related services depending on the vehicle system.
-      </p>
-
-      <p><strong>Call now:</strong> <a href="tel:${phoneHref}">${phone}</a></p>
-      <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-
-      <div class="cta-buttons">
-        <a href="tel:${phoneHref}" class="btn primary-call">Call Now</a>
-        <a href="${whatsappUrl}" target="_blank" rel="noopener" class="btn whatsapp-btn">WhatsApp Us</a>
-      </div>
-    </section>
-
-    <section class="section-fade-left">
-      <h2>Mobile Auto Locksmith Services in ${city}</h2>
-      <p>
-        We provide mobile support for lost car keys, spare keys, key programming, ignition faults,
-        emergency vehicle unlocking and selected vehicle electronic support across ${city} and nearby areas.
-      </p>
-      <p>
-        If you are searching online for an <strong>auto locksmith near me</strong>,
-        <strong>car key replacement near me</strong> or <strong>mobile auto locksmith near me</strong>,
-        RTi Auto Locksmith may be able to help depending on your location and vehicle details.
-      </p>
-    </section>
-
-    <section class="section-fade-left">
-      <h2>Services We May Provide in ${city}</h2>
-      <ul class="nearby-links">
-        <li>Car key replacement</li>
-        <li>Spare car keys</li>
-        <li>Car key programming</li>
-        <li>Emergency vehicle unlocking</li>
-        <li>Ignition repair support</li>
-        <li>Van key replacement</li>
-        <li>Selected motorcycle key assistance</li>
-        <li>Selected ECU services</li>
-        <li>Mileage correction and dashboard calibration support</li>
-      </ul>
-    </section>
-
-    <section class="section-fade-left">
-      <h2>Related Auto Locksmith Services in ${city}</h2>
-      <ul class="nearby-links">
-        ${serviceLinksForCity(city)}
-      </ul>
-    </section>
-
-    ${faqHtml(`Frequently Asked Questions – Auto Locksmith ${city}`, faqItems)}
-
-    <section class="section-fade-left contact-card">
-      <h2>Contact RTi Auto Locksmith</h2>
-      <p>If you need help in ${city}, contact RTi Auto Locksmith today.</p>
-
-      <div class="contact-details">
-        <p><span>Phone:</span> <a href="tel:${phoneHref}">${phone}</a></p>
-        <p><span>Email:</span> <a href="mailto:${email}">${email}</a></p>
-      </div>
-
-      <div class="contact-actions">
-        <a href="tel:${phoneHref}" class="btn primary-call">Call Now</a>
-        <a href="/" class="back-link">Back to homepage</a>
-      </div>
-    </section>
-  </main>
-</body>
-</html>`;
-}
-
-function serviceCityPageTemplate(city, service) {
-  const filename = serviceCityFilename(service.slug, city);
-  const canonical = `${siteUrl}/${filename}`;
-  const title = service.titleTemplate(city);
-  const description = service.descriptionTemplate(city);
-  const cityPageUrl = `${siteUrl}/${cityPageFilename(city)}`;
-  const faqItems = service.faqItems(city);
-
-  return `<!DOCTYPE html>
-<html lang="en">
-${baseHead({ title, description, canonical }).replace(
-  "</head>",
-  `
-  ${locksmithSchema({ canonical, description, city })}
-  ${faqSchemaFromItems(faqItems)}
-</head>`
-)}
-<body>
-  <main class="city-page">
-    <section class="hero city-hero">
-      <div class="hero-logo">
-        <img src="images/logo.png" alt="RTi Auto Locksmith Logo" class="logo-left" />
-      </div>
-
-      <h1>${service.h1Template(city)}</h1>
-      <h2>24/7 Mobile Support from RTi Auto Locksmith</h2>
-
-      <p>${service.introTemplate(city)}</p>
-
-      <p>
-        We provide mobile support across ${city} and nearby areas depending on location,
-        vehicle type and current availability.
-      </p>
-
-      <p><strong>Call now:</strong> <a href="tel:${phoneHref}">${phone}</a></p>
-      <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-
-      <div class="cta-buttons">
-        <a href="tel:${phoneHref}" class="btn primary-call">Call Now</a>
-        <a href="${whatsappUrl}" target="_blank" rel="noopener" class="btn whatsapp-btn">WhatsApp Us</a>
-      </div>
-    </section>
-
-    ${service.bodyTemplate(city)}
-
-    <section class="section-fade-left">
-      <h2>Areas Near ${city} We May Cover</h2>
-      <p>
-        RTi Auto Locksmith may also cover nearby towns and surrounding areas depending on
-        location, distance and current availability. Contact us with your vehicle details
-        and postcode to confirm coverage.
-      </p>
-    </section>
-
-    <section class="section-fade-left">
-      <h2>Other Services We May Provide in ${city}</h2>
-      <ul class="nearby-links">
-        ${serviceLinksForCity(city, service.slug)}
-      </ul>
-    </section>
-
-    ${faqHtml(`Frequently Asked Questions – ${service.name} ${city}`, faqItems)}
-
-    <section class="section-fade-left contact-card">
-      <h2>Contact RTi Auto Locksmith</h2>
-      <p>If you need ${service.shortName} in ${city}, contact RTi Auto Locksmith today.</p>
-
-      <div class="contact-details">
-        <p><span>Phone:</span> <a href="tel:${phoneHref}">${phone}</a></p>
-        <p><span>Email:</span> <a href="mailto:${email}">${email}</a></p>
-      </div>
-
-      <div class="contact-actions">
-        <a href="tel:${phoneHref}" class="btn primary-call">Call Now</a>
-        <a href="${cityPageUrl}" class="back-link">Back to ${city} page</a>
-      </div>
-    </section>
-  </main>
-</body>
-</html>`;
+function localPage(city, service) {
+  const file = service ? serviceCityFilename(service.slug, city) : cityPageFilename(city);
+  const title = service ? service.titleTemplate(city) : `${city} Auto Locksmith | Car Key Replacement ${city} | RTi Auto Locksmith`;
+  const description = service ? service.descriptionTemplate(city) : `Professional auto locksmith in ${city}. Car key replacement, car key programming, ignition repair, emergency unlocking, van key replacement, motorcycle and scooter key cutting, replacement and programming, and ECU services. Vehicle checks apply.`;
+  const canonical = siteUrl + "/" + file;
+  const faq = service ? service.faqItems(city) : cityFaqItems(city);
+  return baseHead({title, description, canonical}).replace("</head>", `
+  ${locksmithSchema({canonical, description, city})}
+  ${faqSchemaFromItems(faq)}
+</head>`);
 }
 
 function locationsHubTemplate() {
-  const cityLinks = cities
-    .map((city) => `<li><a href="/${cityPageFilename(city)}">${city} Auto Locksmith</a></li>`)
-    .join("\n        ");
+  const description = "RTi Auto Locksmith provides mobile auto locksmith services across Liverpool, Manchester, Preston, Wigan, Bolton and many surrounding towns across the North West.";
+  const canonical = siteUrl + "/locations.html";
+  return baseHead({title:"Areas We Cover | RTi Auto Locksmith",description,canonical})
+    .replace("</head>", locksmithSchema({canonical, description, city:"North West England"}) + "</head>");
+}
 
+// Generation never changes the sitemap or adds routes. Review URL changes separately.
+const { createHash } = require("node:crypto");
+const read = file => fs.readFileSync(path.join(__dirname, file), "utf8").replace(/\r\n/g, "\n");
+const hash = text => createHash("sha256").update(text).digest("hex");
+const check = (condition, message) => { if (!condition) throw new Error(message); };
+const prompts = {
+  "emergency-vehicle-unlocking": "I need vehicle entry. My location and vehicle are:",
+  "car-key-replacement": "I need a replacement key. Working keys remaining, make, model, year and postcode:",
+  "car-key-programming": "I need key programming. Key type, make, model, year and postcode:",
+  "van-key-replacement": "I need a van key. Working keys remaining, van model, year and postcode:",
+  "motorcycle-key-assistance": "Can you help with this motorcycle key? Bike, year, issue and postcode:",
+  "ignition-repair": "I need ignition help. Symptoms, vehicle, year and postcode:",
+  "ecu-services": "Can you check ECU compatibility? Vehicle, year, module and symptoms:",
+  "mileage-correction": "I have a dashboard calibration enquiry. Vehicle and repair history:",
+  training: "I am interested in training. My experience and learning goals:"
+};
+
+function render(file, html, city, service, override) {
+  const prompt = service ? prompts[service.slug] : "My postcode, vehicle, year and problem are:";
+  check(prompt, "Missing enquiry prompt for " + file);
+  const wa = whatsappUrl + "?text=" + encodeURIComponent("Hello RTi" + (city ? " (" + city + ")" : "") + ". " + prompt);
+  if (override !== undefined)
+    check(city && typeof override === "string" && override.trim(), "Expected plain text for " + file);
+  const heading = service ? service.h1Template(city) : city ? city + " Auto Locksmith" : "Areas We Cover";
+  const intro = service ? service.introTemplate(city) : city
+    ? `Mobile help in ${city} for lost keys, spare keys, programming and emergency vehicle unlocking. We also cut van keys and repair ignitions.`
+    : "Find your town below. We travel from Wigan to customers across the North West, including Liverpool, Manchester, Preston and Bolton.";
+  const symbol = {"motorcycle-key-assistance":"bike","ecu-services":"ecu","emergency-vehicle-unlocking":"urgent","van-key-replacement":"fleet"}[service?.slug] || (city ? "car" : "pin");
+  const crumb = `<nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${city ? ' / <a href="locations.html">Areas we cover</a>' : ''}${service ? ` / <a href="/${cityPageFilename(city)}">${city}</a>` : ''} / ${service?.name || city || "Areas we cover"}</nav>`;
+  const hero = `<div class="banner specialist">
+    ${crumb}
+    <div class="wrap intro"><div class="copy">
+      <p class="eyebrow"><span class="light"></span>${ui.hours}</p>
+      <h1>${heading}</h1>
+${override ? "<p>" + escapeHtml(override) + "</p>" : ""}
+      <p class="lead">${intro}</p>
+      ${ui.actions(wa)}
+      <p class="range">${ui.icon("pin")}${ui.area}</p>
+    </div><div class="sketch">${ui.icon(symbol)}</div></div>
+  </div>`;
+  let content;
+  if (!city) {
+    content = `<section class="wrap group"><h2>Find your town</h2>
+      <p>Coverage depends on distance, access, availability and the work required. If your town is missing or further away, ask us to check your postcode before you travel.</p>
+      <ul class="routes">${[...cities].sort().map(t => `<li><a href="/${cityPageFilename(t)}">${t}</a></li>`).join("\n")}</ul></section>`;
+  } else {
+    const details = service
+      ? `<div class="wrap details-grid">${service.bodyTemplate(city)}</div>`
+      : `<section class="wrap choices"><h2>Mobile auto locksmith services in ${city}</h2>
+        ${ui.cards(serviceCityFilename("car-key-replacement",city),serviceCityFilename("emergency-vehicle-unlocking",city))}</section>`;
+    const faq = service ? service.faqItems(city) : cityFaqItems(city);
+    const specialist = {"ecu-services":3,"motorcycle-key-assistance":2,"van-key-replacement":1}[service?.slug];
+    content = `${details}
+    <section class="wrap area"><h2>Coverage around ${city}</h2>
+      <p>We travel from Wigan. Call with your postcode so we can check distance, access and availability for your job before arranging a visit.</p>
+      <div class="cross">${specialist ? `<a href="${ui.services[specialist][3]}">${ui.services[specialist][1]}</a>` : ""}
+      <a href="commercial-fleet-locksmith.html">Commercial and fleet enquiries</a><a href="locations.html">Check other areas</a></div>
+    </section>
+    <section class="wrap group"><h2>${service ? "Other services" : "Keys, locks and electronics"} in ${city}</h2>
+      <ul class="routes">${serviceLinksForCity(city,service?.slug)}</ul>
+    </section>
+    ${faqHtml(`Frequently Asked Questions – ${service?.name || "Auto Locksmith"} ${city}`,faq)}`;
+  }
   return `<!DOCTYPE html>
 <html lang="en">
-${baseHead({
-  title: "Areas We Cover | RTi Auto Locksmith",
-  description:
-    "RTi Auto Locksmith provides mobile auto locksmith services across Liverpool, Manchester, Preston, Wigan, Bolton and many surrounding towns across the North West.",
-  canonical: `${siteUrl}/locations.html`
-}).replace(
-  "</head>",
-  `
-  ${locksmithSchema({
-    canonical: `${siteUrl}/locations.html`,
-    description:
-      "RTi Auto Locksmith provides mobile auto locksmith services across Liverpool, Manchester, Preston, Wigan, Bolton and many surrounding towns across the North West.",
-    city: "North West England"
-  })}
-</head>`
-)}
+${html}
 <body>
-  <main class="locations-page">
-    <section class="hero city-hero">
-      <div class="hero-logo">
-        <img src="images/logo.png" alt="RTi Auto Locksmith Logo" class="logo-left" />
-      </div>
-
-      <h1>Areas We Cover</h1>
-      <p>
-        RTi Auto Locksmith provides mobile auto locksmith services across Liverpool,
-        Manchester, Preston, Wigan, Bolton and many surrounding towns across the North West.
-      </p>
-      <p>
-        If you are not sure whether we cover your town, contact us with your postcode
-        and vehicle details and we will confirm availability.
-      </p>
-    </section>
-
-    <section class="section-fade-left">
-      <h2>Auto Locksmith Locations</h2>
-      <ul class="city-links">
-        ${cityLinks}
-      </ul>
-    </section>
+${ui.header}
+  <main id="main">
+    ${hero}
+    ${content}
+    ${ui.closing(wa)}
   </main>
+${ui.footer}
+${ui.bar(wa)}
 </body>
 </html>`;
 }
 
-function generateSitemap() {
-  const today = new Date().toISOString().split("T")[0];
-  const urls = [];
-
-  urls.push(`  <url>
-    <loc>${siteUrl}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>`);
-
-  urls.push(`  <url>
-    <loc>${siteUrl}/locations.html</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>`);
-
-  cities.forEach((city) => {
-    urls.push(`  <url>
-    <loc>${siteUrl}/${cityPageFilename(city)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`);
-  });
-
-  cities.forEach((city) => {
-    services.forEach((service) => {
-      urls.push(`  <url>
-    <loc>${siteUrl}/${serviceCityFilename(service.slug, city)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`);
-    });
-  });
-
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join("\n")}
-</urlset>`;
-
-  fs.writeFileSync(path.join(__dirname, "sitemap.xml"), sitemap, "utf8");
-  console.log("Generated: sitemap.xml");
+function validate(file, html) {
+  const required = ['<title>', 'name="description"', '<link rel="canonical" href="' + siteUrl + '/' + file + '"',
+    'class="contact-bar"', 'href="tel:' + phoneHref + '"', 'href="' + whatsappUrl + '?text=', '</html>'];
+  check(required.every(part => html.includes(part)) && html.split("<h1>").length === 2, "Invalid HTML for " + file);
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  check(schemas.length && JSON.parse(schemas[0][1]).telephone === phoneHref, "Invalid business for " + file);
+  for (const [, json] of schemas) check(JSON.parse(json)["@type"], "Invalid schema for " + file);
 }
 
-function generateCityPages() {
-  cities.forEach((city) => {
-    const filename = cityPageFilename(city);
-    const content = cityPageTemplate(city);
-    fs.writeFileSync(path.join(__dirname, filename), content, "utf8");
-    console.log(`Generated city page: ${filename}`);
-  });
+function generate(args) {
+  const pilot = new Set(["wigan-auto-locksmith.html","blackburn-auto-locksmith.html","ecu-services-bolton.html",
+    "motorcycle-key-assistance-preston.html","car-key-programming-blackburn.html","locations.html"]);
+  check(args.length <= 1 && (!args.length || ["--dry-run", "--write", "--write-pilot", "--list"].includes(args[0])), "Use --dry-run, --list or --write");
+  const inventory = JSON.parse(read("generated-files.json"));
+  const overrides = JSON.parse(read("content-overrides.json"));
+  check(overrides && typeof overrides === "object" && !Array.isArray(overrides), "Invalid overrides");
+  const pages = new Map();
+  function add(file, html, city, service) {
+    check(/^[a-z0-9-]+\.html$/.test(file) && !pages.has(file), "Invalid or duplicate file " + file);
+    const output = render(file, html, city, service, overrides[file]);
+    validate(file, output);
+    pages.set(file, output);
+  }
+  add("locations.html", locationsHubTemplate());
+  for (const city of cities) {
+    add(cityPageFilename(city), localPage(city), city);
+    for (const service of services) add(serviceCityFilename(service.slug, city), localPage(city, service), city, service);
+  }
+  const sitemap = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  check(sitemap.length === pages.size + 1 && sitemap.includes(siteUrl + "/") &&
+    [...pages.keys()].every(file => sitemap.includes(siteUrl + "/" + file)), "Sitemap mismatch");
+  check(pages.size === Object.keys(inventory).length && Object.keys(inventory).every(f => pages.has(f)), "Inventory changed");
+  check(Object.keys(overrides).every(f => pages.has(f)), "Unknown override");
+  const changes = [];
+  for (const [file, html] of pages) {
+    const stat = fs.lstatSync(path.join(__dirname, file));
+    check(stat.isFile() && stat.nlink === 1, "Unsafe target " + file);
+    const old = hash(read(file));
+    check(old === inventory[file], "Protected local edit in " + file + ". Review and port it to content-overrides.json before regenerating.");
+    const next = hash(html);
+    if (args[0] === "--list") console.log(file);
+    if (old !== next && (args[0] !== "--write-pilot" || pilot.has(file))) {
+      console.log(file, old.slice(0, 10), "->", next.slice(0, 10));
+      changes.push(file);
+    }
+  }
+  const write = ["--write","--write-pilot"].includes(args[0]);
+  console.log(write ? "Write" : "Dry run", pages.size, "validated,", changes.length, "changed");
+  if (!write || !changes.length) return;
+  for (const file of changes) {
+    check(hash(read(file)) === inventory[file], "Changed during generation " + file);
+    fs.writeFileSync(path.join(__dirname, file), pages.get(file));
+    inventory[file] = hash(pages.get(file));
+  }
+  fs.writeFileSync(path.join(__dirname, "generated-files.json"), JSON.stringify(inventory, null, 2) + "\n");
 }
-
-function generateServiceCityPages() {
-  cities.forEach((city) => {
-    services.forEach((service) => {
-      const filename = serviceCityFilename(service.slug, city);
-      const content = serviceCityPageTemplate(city, service);
-      fs.writeFileSync(path.join(__dirname, filename), content, "utf8");
-      console.log(`Generated service page: ${filename}`);
-    });
-  });
-}
-
-function generateLocationsHub() {
-  fs.writeFileSync(
-    path.join(__dirname, "locations.html"),
-    locationsHubTemplate(),
-    "utf8"
-  );
-  console.log("Generated: locations.html");
-}
-
-generateCityPages();
-generateServiceCityPages();
-generateLocationsHub();
-generateSitemap();
+generate(process.argv.slice(2));

@@ -139,21 +139,7 @@ section + section {
   box-shadow: var(--shadow-soft);
 }
 
-/* ===========================
-   ANIMATION
-=========================== */
-.section-fade-left {
-  opacity: 0;
-  transform: translateX(-22px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
-  will-change: opacity, transform;
-}
-
-.section-fade-left.visible {
-  opacity: 1;
-  transform: translateX(0);
-}
-
+/* Content remains visible without JavaScript. */
 /* ===========================
    TOP PHONE BAR
 =========================== */
@@ -429,7 +415,7 @@ section + section {
 }
 
 .whatsapp-btn {
-  background: linear-gradient(135deg, #25d366, #19b954);
+  background: #076344;
   color: #fff !important;
   box-shadow: 0 12px 30px rgba(37, 211, 102, 0.16);
 }
@@ -549,7 +535,7 @@ section + section {
 
 .section-grid .grid-content div {
   flex: 1;
-  min-width: 260px;
+  min-width: min(260px, 100%);
 }
 
 .section-grid p,
@@ -581,7 +567,7 @@ section + section {
 }
 
 .location-links {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   max-width: 1000px;
   margin-left: auto;
   margin-right: auto;
@@ -589,7 +575,7 @@ section + section {
 
 .city-links,
 .nearby-links {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
 }
 
 .location-links li,
@@ -716,7 +702,7 @@ section + section {
   margin: 2rem auto 0;
   padding: 1.8rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 1.8rem;
 }
 
@@ -1039,59 +1025,6 @@ footer a:hover {
 #backToTop:hover {
   transform: translateY(-2px);
   background: #ffd633;
-}
-
-/* ===========================
-   CALL NOW FLOATING BUTTON
-=========================== */
-.call-now-button {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 6.5rem;
-  z-index: 999;
-  display: flex;
-  align-items: center;
-  padding: 0.48rem 1rem;
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  background: #111827;
-  border: 1px solid rgba(255, 204, 0, 0.16);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
-  animation: pulse 2.6s infinite;
-}
-
-.call-now-button .phone-icon {
-  width: 30px;
-  height: 30px;
-  margin-right: 0.5rem;
-  animation: ring 1.5s infinite ease-in-out;
-}
-
-.call-now-button .call-text {
-  color: #f9fafb;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  60% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-@keyframes ring {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(-15deg); }
-  40% { transform: rotate(15deg); }
-  60% { transform: rotate(-10deg); }
-  80% { transform: rotate(10deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@media (min-width: 768px) {
-  .call-now-button {
-    display: none;
-  }
 }
 
 /* ===========================
@@ -1456,3 +1389,147 @@ footer a:hover {
   display: inline-block;
   white-space: nowrap;
 }
+/* Mobile contact and keyboard navigation */
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #141927;
+}
+html { scroll-padding-top: 12rem; }
+body { overflow-wrap: anywhere; }
+main, .grid-content > * { min-width: 0; }
+.logo-left, .section-image { height: auto; }
+.contact-bar { display: none; }
+#backToTop.shown { display: block; }
+.hamburger {
+  color: white;
+  background: #192235;
+  border: 1px solid #8794aa;
+  border-radius: 10px;
+  font: inherit;
+  min-height: 46px;
+  padding: 6px 16px;
+}
+@media (max-width: 1024px) {
+  html { scroll-padding-top: 5rem; }
+  .navbar:not(.enhanced) { position: static; }
+  .navbar:not(.enhanced) .hamburger { display: none; }
+  .navbar:not(.enhanced) .nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .nav-links.show {
+    top: 100%;
+    max-height: calc(100dvh - 15rem - env(safe-area-inset-bottom, 0px));
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  :root { --bar-height: calc(74px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: var(--bar-height); }
+  html { scroll-padding-bottom: var(--bar-height); }
+  .contact-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1100;
+    padding: 12px max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: #0c1321;
+    border-top: 1px solid #47556e;
+    box-shadow: 0 -6px 20px #0004;
+  }
+  .contact-bar .btn {
+    gap: 6px;
+    padding: 6px 2px;
+    min-height: 49px;
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 1.15;
+    box-shadow: none;
+  }
+  .contact-bar .btn:focus-visible { outline-color: white; }
+  #backToTop.shown { display: none; }
+  .hero { min-height: auto; padding: 28px 16px; }
+  .city-page .section-fade-left { padding: 24px 16px; }
+  .hero .logo-left { width: 108px; }
+  .hero p, .city-hero p { margin: 8px auto; font-size: 1rem; line-height: 1.5; }
+  .hero h1 { font-size: clamp(1.65rem, 7vw, 2rem); }
+  .hero h2 { font-size: 1.12rem; }
+  .hero .cta-buttons { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 767px) { .contact-grid, .contact-grid > * { min-width: 0; grid-template-columns: minmax(0, 1fr); } .phone-number { white-space: normal; } }
+
+footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.social-top, .social-bottom {
+  margin: 0;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.social-top a, .social-bottom a {
+  width: auto;
+  height: auto;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: #101623;
+}
+.social-top a[class]:hover, .social-bottom a[class]:hover {
+  background: #263650;
+  text-decoration: underline;
+}
+.menu-brand { display: none; }
+.hero .cta-buttons { margin: 20px auto; }
+@media (max-width: 1024px) {
+  .enhanced .menu-brand {
+    display: block;
+    margin-right: auto;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .navbar.enhanced { padding-right: 110px; }
+  .social-top { display: none; }
+}
+@media (max-width: 767px) {
+  .hero .top-phone, .hero .cta-buttons { display: none; }
+  .city-page .hero { padding: 16px 10px; }
+  .hero p { margin: 10px auto; }
+}
+
+/* Optional shortcut navigation on existing directory and local pages. */
+.service-shortcuts {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  padding:12px max(16px, calc((100% - 1060px) / 2));
+  background:#091422;
+  font-size:1rem;
+  font-weight:700;
+}
+.service-shortcuts > a {color:var(--primary)}
+.service-shortcuts summary, .service-shortcuts a {
+  display:block;
+  padding:10px 0;
+  cursor:pointer;
+}
+.service-shortcuts summary {text-align:right}
+.service-shortcuts summary::after {content:" +"}
+.service-shortcuts details[open] summary::after {content:" -"}
+.service-shortcuts details[open] {width:100%}
+.service-shortcuts details a {border-top:1px solid #495568}
+.service-shortcuts a:hover {text-decoration:underline}
